@@ -62,16 +62,29 @@
 
   /* ---------- MRT lines ---------- */
 
-  // Underlay (white halo) + core per track group. Operating line is solid;
-  // construction/planned lines are dashed and slightly lighter.
+  // Underlay (casing) + core per track group. Operating line is solid;
+  // construction/planned lines are dashed and slightly lighter. The planned
+  // East–West line gets a dark casing and a dash-dot pattern: #FFC000 on OSM's
+  // yellow roads is only ~1.2:1 contrast (WCAG 1.4.11 needs 3:1), and a pattern
+  // distinct from Phase 2A's plain dash means the two dashed lines do not rely
+  // on hue alone (WCAG 1.4.1).
   var lineLayers = [];
+  var lineGroups = {}; // key -> [underlayLayer, coreLayer]
 
-  function addTrackLayer(segments, color, dashed, z) {
+  function addTrackLayer(key, segments, color, dashed, z, opts) {
+    opts = opts || {};
+    var dash = dashed ? (opts.dash || [10, 7]) : null;
     var geom = toLineString(segments);
     var underlay = new ol.layer.Vector({
       source: new ol.source.Vector({ features: [new ol.Feature({ geometry: geom })] }),
       style: new ol.style.Style({
-        stroke: new ol.style.Stroke({ color: "rgba(255,255,255,0.65)", width: dashed ? 7 : 9, lineCap: "round", lineJoin: "round" }),
+        stroke: new ol.style.Stroke({
+          color: opts.casing || "rgba(255,255,255,0.65)",
+          width: opts.casingWidth || (dashed ? 7 : 9),
+          lineCap: opts.lineCap || "round",
+          lineJoin: "round",
+          lineDash: opts.casingDash || null,
+        }),
       }),
       zIndex: z,
     });
@@ -79,21 +92,61 @@
       source: new ol.source.Vector({ features: [new ol.Feature({ geometry: geom })] }),
       style: new ol.style.Style({
         stroke: new ol.style.Stroke({
-          color: dashed ? hexToRgba(color, 0.85) : color,
-          width: dashed ? 3.5 : 4.5,
-          lineCap: "round",
+          color: dashed ? hexToRgba(color, opts.alpha == null ? 0.85 : opts.alpha) : color,
+          width: opts.coreWidth || (dashed ? 3.5 : 4.5),
+          lineCap: opts.lineCap || "round",
           lineJoin: "round",
-          lineDash: dashed ? [10, 7] : null,
+          lineDash: dash,
         }),
       }),
       zIndex: z + 1,
     });
     lineLayers.push(underlay, core);
+    lineGroups[key] = [underlay, core];
   }
 
-  addTrackLayer(tracks.eastwest, EW_YELLOW, true, 1);   // planned EW line
-  addTrackLayer(tracks.phase2a, RED, true, 2);          // Phase 2A under construction
-  addTrackLayer(tracks.operating, RED, false, 3);       // operating M1
+  // dash-dot with gaps wider than the casing so the breaks stay open
+  // (round caps would bridge them); butt caps keep the gaps crisp.
+  // Pattern differs from Phase 2A's [10, 7] (WCAG 1.4.1: not hue alone).
+  var EW_DASH = [14, 10, 4, 10];
+  addTrackLayer("eastwest", tracks.eastwest, EW_YELLOW, true, 1, {
+    dash: EW_DASH,
+    casing: "rgba(28,26,21,0.9)",
+    casingDash: EW_DASH,
+    casingWidth: 8,
+    coreWidth: 4,
+    alpha: 1,
+    lineCap: "butt",
+  });                                                          // planned EW line
+  addTrackLayer("phase2a", tracks.phase2a, RED, true, 2);      // Phase 2A under construction
+  addTrackLayer("operating", tracks.operating, RED, false, 3); // operating M1
+
+  /* ---------- line switcher ---------- */
+
+  var lineButtons = Array.prototype.slice.call(document.querySelectorAll(".lines button"));
+
+  function setLineFilter(key) {
+    Object.keys(lineGroups).forEach(function (k) {
+      var on = key === "all" || k === key;
+      lineGroups[k].forEach(function (layer) { layer.setVisible(on); });
+    });
+    lineButtons.forEach(function (b) {
+      b.classList.toggle("active", b.dataset.line === key);
+    });
+  }
+
+  lineButtons.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      setLineFilter(btn.dataset.line);
+      try {
+        history.replaceState(null, "", btn.dataset.line === "all" ? location.pathname + location.search : "#line=" + btn.dataset.line);
+      } catch (e) { /* some file:// contexts refuse history writes */ }
+    });
+  });
+
+  // deep-linkable: index.html#line=eastwest shows only the planned line
+  var hashLine = (location.hash.match(/line=([a-z0-9]+)/i) || [])[1];
+  setLineFilter(hashLine && lineGroups[hashLine] ? hashLine : "all");
 
   /* ---------- stations ---------- */
 

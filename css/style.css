@@ -221,6 +221,15 @@ html, body {
   opacity: 0.85;
 }
 
+.swatch.line.dashdot {
+  height: 4px;
+  border-top: 0;
+  background: repeating-linear-gradient(90deg,
+    var(--c, var(--red)) 0 9px, transparent 9px 13px,
+    var(--c, var(--red)) 13px 16px, transparent 16px 21px);
+  opacity: 0.9;
+}
+
 .swatch.dot {
   width: 11px;
   height: 11px;
@@ -237,6 +246,14 @@ html, body {
   opacity: 0.75;
 }
 
+.legend-note {
+  margin-top: 7px;
+  font-size: 10.5px;
+  line-height: 1.45;
+  color: var(--ink-soft);
+  opacity: 0.85;
+}
+
 /* ---- popup construction chip ---------------------------------------- */
 
 .popup-card .chip.construction {
@@ -246,9 +263,9 @@ html, body {
 
 /* ---- base map switcher -------------------------------------------- */
 
-.basemaps {
+.basemaps,
+.lines {
   position: fixed;
-  top: 20px;
   left: 50%;
   transform: translateX(-50%);
   z-index: 5;
@@ -260,7 +277,11 @@ html, body {
   background: var(--paper-soft);
 }
 
-.basemaps button {
+.basemaps { top: 20px; }
+.lines { top: 64px; }
+
+.basemaps button,
+.lines button {
   padding: 7px 14px;
   border: 0;
   background: transparent;
@@ -272,9 +293,11 @@ html, body {
   cursor: pointer;
 }
 
-.basemaps button + button { border-left: 1px solid var(--line); }
+.basemaps button + button,
+.lines button + button { border-left: 1px solid var(--line); }
 
-.basemaps button.active {
+.basemaps button.active,
+.lines button.active {
   background: var(--ink);
   color: var(--paper);
 }
@@ -397,11 +420,12 @@ html, body {
   }
   .masthead h1 { font-size: 26px; }
   .basemaps { top: auto; bottom: 12px; left: 12px; transform: none; }
+  .lines { top: auto; bottom: 48px; left: 12px; transform: none; }
   .panel {
     top: auto;
     right: 12px;
     left: 12px;
-    bottom: 52px;
+    bottom: 92px;
     width: auto;
     max-height: 38vh;
   }

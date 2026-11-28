@@ -32,11 +32,12 @@
     <div class="panel-sub">Under construction — Phase 2A (Bundaran HI – Kota)</div>
     <ol id="construction-list" class="station-list construction"></ol>
     <div class="legend">
-      <div class="legend-row"><span class="swatch line solid" style="--c:#CE0037"></span>M1 North–South (operating)</div>
-      <div class="legend-row"><span class="swatch line dashed" style="--c:#CE0037"></span>Phase 2A extension (under construction)</div>
-      <div class="legend-row"><span class="swatch line dashed" style="--c:#FFC000"></span>East–West line (planned)</div>
-      <div class="legend-row"><span class="swatch dot solid" style="--c:#CE0037"></span>Station — operating</div>
-      <div class="legend-row"><span class="swatch dot hollow" style="--c:#CE0037"></span>Station — under construction</div>
+      <div class="legend-row"><span class="swatch line solid" style="--c:#CE0037"></span><span>M1 North–South · operating since 2019</span></div>
+      <div class="legend-row"><span class="swatch line dashed" style="--c:#CE0037"></span><span>Phase 2A · under construction, trial runs 2027, full opening 2028–29</span></div>
+      <div class="legend-row"><span class="swatch line dashdot" style="--c:#FFC000"></span><span>East–West · construction from 2026, opening target 2031</span></div>
+      <div class="legend-row"><span class="swatch dot solid" style="--c:#CE0037"></span><span>Station — operating</span></div>
+      <div class="legend-row"><span class="swatch dot hollow" style="--c:#CE0037"></span><span>Station — under construction</span></div>
+      <div class="legend-note">Dates are official targets as of Nov 2026. Phase 2B (Kota – Ancol Barat, works from 2026, done 2032) is not mapped yet.</div>
     </div>
     <p class="panel-note">Click a station in the list or on the map for details.</p>
   </aside>
@@ -45,6 +46,13 @@
     <button type="button" data-layer="osm" class="active">OSM</button>
     <button type="button" data-layer="hot">HOT</button>
     <button type="button" data-layer="topo">Topo</button>
+  </div>
+
+  <div class="lines" role="group" aria-label="Show one line or all lines">
+    <button type="button" data-line="all" class="active" title="Show all lines">All</button>
+    <button type="button" data-line="operating" title="M1 North–South Line (operating)">M1</button>
+    <button type="button" data-line="phase2a" title="Phase 2A extension (under construction)">2A</button>
+    <button type="button" data-line="eastwest" title="East–West Line (planned, no stations yet)">East–West</button>
   </div>
 
   <div id="popup" class="popup hidden">

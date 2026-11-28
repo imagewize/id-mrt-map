@@ -12,9 +12,10 @@ The map is built with **[OpenLayers](https://openlayers.org/)** (vendored locall
 
 - Full North–South Line (M1) drawn in the official MRT red (`#CE0037`) with the real track geometry from OSM
 - All 13 operating stations as spot markers with labels, in line order
-- Under-construction **Phase 2A extension** (Bundaran HI – Kota, 7 stations) shown as a **dashed red line** with lighter, hollow station markers
-- Planned **East–West Line** (Tomang – Medan Satria) shown as a dashed yellow line (OSM has its track geometry but no station nodes yet, so no markers)
-- Legend in the side panel explaining solid vs dashed lines and markers
+- Under-construction **Phase 2A extension** (Bundaran HI – Kota, 7 stations) shown as a **dashed red line** with lighter, hollow station markers — trial runs from June 2027, full opening targeted 2028–29
+- Planned **East–West Line** (Tomang – Medan Satria) shown as a dash-dot yellow line with a dark casing, so it stays visible on OSM's yellow roads and is distinguishable from the dashed red Phase 2A without relying on colour alone (OSM has its track geometry but no station nodes yet, so no markers) — main construction from 2026 (international tender awarded 2026), opening targeted 2031; legend rows carry these target dates (as of Nov 2026)
+- **Line switcher** (top centre) to isolate one line — All / M1 / 2A / East–West; deep-linkable via `#line=eastwest`
+- Legend in the side panel explaining solid vs dashed/dash-dot lines and markers
 - Station list panel — click a station to fly to it; hover to highlight it on the map
 - Click any station marker for a popup with the official (sponsored) station name, station code, status, coordinates and a link to the OSM node
 - Three keyless OpenStreetMap-based base styles: OSM Standard (default), HOT (light humanitarian style), OpenTopoMap

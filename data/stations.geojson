@@ -16,7 +16,8 @@
         "official_name": "Bundaran HI Bank Jakarta",
         "code": "BHI",
         "osm": "node/6196107719",
-        "line": "M1 North-South Line"
+        "line": "M1",
+        "status": "operating"
       }
     },
     {
@@ -34,7 +35,8 @@
         "official_name": "Dukuh Atas BNI",
         "code": "DKA",
         "osm": "node/6196107720",
-        "line": "M1 North-South Line"
+        "line": "M1",
+        "status": "operating"
       }
     },
     {
@@ -52,7 +54,8 @@
         "official_name": "Setiabudi Astra",
         "code": "STB",
         "osm": "node/6196107721",
-        "line": "M1 North-South Line"
+        "line": "M1",
+        "status": "operating"
       }
     },
     {
@@ -70,7 +73,8 @@
         "official_name": "Bendungan Hilir",
         "code": "BDH",
         "osm": "node/6196107722",
-        "line": "M1 North-South Line"
+        "line": "M1",
+        "status": "operating"
       }
     },
     {
@@ -88,7 +92,8 @@
         "official_name": "Istora Mandiri",
         "code": "IST",
         "osm": "node/6196107723",
-        "line": "M1 North-South Line"
+        "line": "M1",
+        "status": "operating"
       }
     },
     {
@@ -106,7 +111,8 @@
         "official_name": "Senayan Mastercard",
         "code": "SNY",
         "osm": "node/6196107724",
-        "line": "M1 North-South Line"
+        "line": "M1",
+        "status": "operating"
       }
     },
     {
@@ -124,7 +130,8 @@
         "official_name": "ASEAN Headquarters",
         "code": "ASN",
         "osm": "node/4695686975",
-        "line": "M1 North-South Line"
+        "line": "M1",
+        "status": "operating"
       }
     },
     {
@@ -142,7 +149,8 @@
         "official_name": "Blok M BCA",
         "code": "BLM",
         "osm": "node/6196107726",
-        "line": "M1 North-South Line"
+        "line": "M1",
+        "status": "operating"
       }
     },
     {
@@ -160,7 +168,8 @@
         "official_name": "Blok A VISA",
         "code": "BLA",
         "osm": "node/6196107727",
-        "line": "M1 North-South Line"
+        "line": "M1",
+        "status": "operating"
       }
     },
     {
@@ -178,7 +187,8 @@
         "official_name": "Haji Nawi",
         "code": "HNI",
         "osm": "node/6196107728",
-        "line": "M1 North-South Line"
+        "line": "M1",
+        "status": "operating"
       }
     },
     {
@@ -196,7 +206,8 @@
         "official_name": "Cipete Raya TUKU",
         "code": "CPR",
         "osm": "node/6196107729",
-        "line": "M1 North-South Line"
+        "line": "M1",
+        "status": "operating"
       }
     },
     {
@@ -214,7 +225,8 @@
         "official_name": "Fatmawati Indomaret",
         "code": "FTM",
         "osm": "node/6577753462",
-        "line": "M1 North-South Line"
+        "line": "M1",
+        "status": "operating"
       }
     },
     {
@@ -232,7 +244,141 @@
         "official_name": "Lebak Bulus Bank Syariah Indonesia",
         "code": "LBK",
         "osm": "node/6577753463",
-        "line": "M1 North-South Line"
+        "line": "M1",
+        "status": "operating"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.8230493,
+          -6.183315
+        ]
+      },
+      "properties": {
+        "order": 1,
+        "name": "Thamrin",
+        "official_name": "Thamrin",
+        "code": null,
+        "osm": "node/12581548219",
+        "line": "M1 ext",
+        "status": "under construction"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.8234085,
+          -6.1772556
+        ]
+      },
+      "properties": {
+        "order": 2,
+        "name": "Monas",
+        "official_name": "Monas",
+        "code": null,
+        "osm": "node/12709406472",
+        "line": "M1 ext",
+        "status": "under construction"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.8202429,
+          -6.165729
+        ]
+      },
+      "properties": {
+        "order": 3,
+        "name": "Harmoni",
+        "official_name": "Harmoni",
+        "code": null,
+        "osm": "node/11558883890",
+        "line": "M1 ext",
+        "status": "under construction"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.8191152,
+          -6.160577
+        ]
+      },
+      "properties": {
+        "order": 4,
+        "name": "Sawah Besar",
+        "official_name": "Sawah Besar",
+        "code": null,
+        "osm": "node/11558883896",
+        "line": "M1 ext",
+        "status": "under construction"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.8173046,
+          -6.1512042
+        ]
+      },
+      "properties": {
+        "order": 5,
+        "name": "Mangga Besar",
+        "official_name": "Mangga Besar",
+        "code": null,
+        "osm": "node/11558883922",
+        "line": "M1 ext",
+        "status": "under construction"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.8157418,
+          -6.1455291
+        ]
+      },
+      "properties": {
+        "order": 6,
+        "name": "Glodok",
+        "official_name": "Glodok",
+        "code": null,
+        "osm": "node/11558890839",
+        "line": "M1 ext",
+        "status": "under construction"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.8140248,
+          -6.1393051
+        ]
+      },
+      "properties": {
+        "order": 7,
+        "name": "Jakarta Kota",
+        "official_name": "Jakarta Kota",
+        "code": null,
+        "osm": "node/12709406473",
+        "line": "M1 ext",
+        "status": "under construction"
       }
     }
   ]

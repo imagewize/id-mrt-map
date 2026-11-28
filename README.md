@@ -10,10 +10,13 @@ The map is built with **[OpenLayers](https://openlayers.org/)** (vendored locall
 
 ## Features
 
-- Full North–South Line drawn in the official MRT red (`#CE0037`) with the real track geometry from OSM
-- All 13 stations as square markers with labels, in line order
+- Full North–South Line (M1) drawn in the official MRT red (`#CE0037`) with the real track geometry from OSM
+- All 13 operating stations as spot markers with labels, in line order
+- Under-construction **Phase 2A extension** (Bundaran HI – Kota, 7 stations) shown as a **dashed red line** with lighter, hollow station markers
+- Planned **East–West Line** (Tomang – Medan Satria) shown as a dashed yellow line (OSM has its track geometry but no station nodes yet, so no markers)
+- Legend in the side panel explaining solid vs dashed lines and markers
 - Station list panel — click a station to fly to it; hover to highlight it on the map
-- Click any station marker for a popup with the official (sponsored) station name, station code, coordinates and a link to the OSM node
+- Click any station marker for a popup with the official (sponsored) station name, station code, status, coordinates and a link to the OSM node
 - Three keyless OpenStreetMap-based base styles: OSM Standard (default), HOT (light humanitarian style), OpenTopoMap
 - Scale bar, zoom controls, ESC or click-away to close the popup
 - No build step and no runtime dependencies to install — the OpenLayers library is vendored in `vendor/`, so `index.html` works when opened directly (`file://`) or from any static host
@@ -68,8 +71,8 @@ id-mrt-map/
 │   ├── stations.js         # the 13 stations: names, codes, coordinates, OSM node ids
 │   └── track.js            # MRT track geometry from OSM (array of [lon, lat] segments)
 ├── data/
-│   ├── stations.geojson    # same 13 stations as a GeoJSON FeatureCollection
-│   └── mrt-line.geojson    # the MRT North–South Line as a MultiLineString
+│   ├── stations.geojson    # all 20 stations (13 operating + 7 under construction) as GeoJSON
+│   └── mrt-lines.geojson   # all mapped MRT lines (M1, Phase 2A, East–West) as MultiLineStrings
 ├── vendor/openlayers/      # OpenLayers v10.6.1 (ol.js + ol.css), MIT
 └── README.md
 ```
@@ -81,16 +84,20 @@ id-mrt-map/
 Station coordinates and the track geometry were pulled from **OpenStreetMap** (© OpenStreetMap contributors, ODbL) with the Overpass API on 2026-11-28:
 
 ```overpass
-# stations (operator "MRT Jakarta", railway=station, station=subway)
+# operating stations (operator "MRT Jakarta", railway=station, station=subway)
 node["railway"="station"]["station"="subway"]["operator"~"MRT"](-6.33,106.68,-6.15,106.88);
 out center tags;
 
-# track geometry (ways named "MRT Jakarta Jalur Utara-Selatan")
-way["name"="MRT Jakarta Jalur Utara-Selatan"](-6.31,106.76,-6.17,106.84);
-out geom;
+# under-construction Phase 2A stations (station=subway, operator MRT, not yet railway=station)
+node["station"="subway"]["operator"~"MRT"](-6.45,106.55,-5.95,107.05);
+out center tags;
+
+# track geometry, all MRT ways (operating / construction / proposed)
+way["name"~"MRT Jakarta"](-6.45,106.55,-5.95,107.05);
+out geom tags;
 ```
 
-To refresh the data, re-run those queries against <https://overpass-api.de/> and regenerate `js/stations.js`, `js/track.js` and `data/*.geojson`. Phase 2 (the East–West line, under construction) is deliberately not included — this map shows the stations that are in operation today.
+To refresh the data, re-run those queries against <https://overpass-api.de/> and regenerate `js/stations.js`, `js/track.js` and `data/*.geojson`. Line colours come from the OSM route relations (`#CE0037` North–South, `#FFC000` East–West).
 
 ## Credits & inspiration
 

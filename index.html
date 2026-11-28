@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jakarta MRT — North–South Line station map</title>
+  <meta name="description" content="Interactive map of all 13 stations of the Jakarta MRT North–South Line (Lebak Bulus ↔ Bundaran HI), built with OpenLayers and OpenStreetMap data.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='6' y='6' width='20' height='20' fill='%23CE0037'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="vendor/openlayers/ol.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <div id="map" class="map"></div>
+
+  <header class="masthead">
+    <p class="kicker">Network · Jakarta · Indonesia</p>
+    <h1>Jakarta MRT</h1>
+    <p class="sub">
+      North–South Line (M1) · 13 stations · 15.9 km ·
+      Lebak Bulus ↔ Bundaran HI · opened 24 Mar 2019
+    </p>
+  </header>
+
+  <aside class="panel" aria-label="Station list">
+    <div class="panel-head">
+      <h2>Stations</h2>
+      <span class="count">13</span>
+    </div>
+    <ol id="station-list" class="station-list"></ol>
+    <p class="panel-note">Click a station in the list or on the map for details.</p>
+  </aside>
+
+  <div class="basemaps" role="group" aria-label="Base map style">
+    <button type="button" data-layer="osm" class="active">OSM</button>
+    <button type="button" data-layer="hot">HOT</button>
+    <button type="button" data-layer="topo">Topo</button>
+  </div>
+
+  <div id="popup" class="popup hidden">
+    <div class="popup-card" id="popup-card"></div>
+  </div>
+
+  <footer class="attribution">
+    Stations &amp; track © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a> (ODbL) ·
+    base maps © OpenStreetMap contributors (OSM / HOT / OpenTopoMap) ·
+    built with <a href="https://openlayers.org/" target="_blank" rel="noopener">OpenLayers</a> (MIT)
+  </footer>
+
+  <script src="vendor/openlayers/ol.js"></script>
+  <script src="js/stations.js"></script>
+  <script src="js/track.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,239 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.8230084,
+          -6.1918644
+        ]
+      },
+      "properties": {
+        "order": 1,
+        "name": "Bundaran HI",
+        "official_name": "Bundaran HI Bank Jakarta",
+        "code": "BHI",
+        "osm": "node/6196107719",
+        "line": "M1 North-South Line"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.822788,
+          -6.2007957
+        ]
+      },
+      "properties": {
+        "order": 2,
+        "name": "Dukuh Atas",
+        "official_name": "Dukuh Atas BNI",
+        "code": "DKA",
+        "osm": "node/6196107720",
+        "line": "M1 North-South Line"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.8216945,
+          -6.2090648
+        ]
+      },
+      "properties": {
+        "order": 3,
+        "name": "Setiabudi",
+        "official_name": "Setiabudi Astra",
+        "code": "STB",
+        "osm": "node/6196107721",
+        "line": "M1 North-South Line"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.8179484,
+          -6.2150263
+        ]
+      },
+      "properties": {
+        "order": 4,
+        "name": "Bendungan Hilir",
+        "official_name": "Bendungan Hilir",
+        "code": "BDH",
+        "osm": "node/6196107722",
+        "line": "M1 North-South Line"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.8086229,
+          -6.22239
+        ]
+      },
+      "properties": {
+        "order": 5,
+        "name": "Istora Mandiri",
+        "official_name": "Istora Mandiri",
+        "code": "IST",
+        "osm": "node/6196107723",
+        "line": "M1 North-South Line"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.8024926,
+          -6.2267337
+        ]
+      },
+      "properties": {
+        "order": 6,
+        "name": "Senayan",
+        "official_name": "Senayan Mastercard",
+        "code": "SNY",
+        "osm": "node/6196107724",
+        "line": "M1 North-South Line"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.7984457,
+          -6.2387737
+        ]
+      },
+      "properties": {
+        "order": 7,
+        "name": "ASEAN",
+        "official_name": "ASEAN Headquarters",
+        "code": "ASN",
+        "osm": "node/4695686975",
+        "line": "M1 North-South Line"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.7981332,
+          -6.2444643
+        ]
+      },
+      "properties": {
+        "order": 8,
+        "name": "Blok M",
+        "official_name": "Blok M BCA",
+        "code": "BLM",
+        "osm": "node/6196107726",
+        "line": "M1 North-South Line"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.7971403,
+          -6.2557793
+        ]
+      },
+      "properties": {
+        "order": 9,
+        "name": "Blok A",
+        "official_name": "Blok A VISA",
+        "code": "BLA",
+        "osm": "node/6196107727",
+        "line": "M1 North-South Line"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.7973262,
+          -6.2666947
+        ]
+      },
+      "properties": {
+        "order": 10,
+        "name": "Haji Nawi",
+        "official_name": "Haji Nawi",
+        "code": "HNI",
+        "osm": "node/6196107728",
+        "line": "M1 North-South Line"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.7973159,
+          -6.2783596
+        ]
+      },
+      "properties": {
+        "order": 11,
+        "name": "Cipete Raya",
+        "official_name": "Cipete Raya TUKU",
+        "code": "CPR",
+        "osm": "node/6196107729",
+        "line": "M1 North-South Line"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.7924644,
+          -6.2924511
+        ]
+      },
+      "properties": {
+        "order": 12,
+        "name": "Fatmawati",
+        "official_name": "Fatmawati Indomaret",
+        "code": "FTM",
+        "osm": "node/6577753462",
+        "line": "M1 North-South Line"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.7749355,
+          -6.2892744
+        ]
+      },
+      "properties": {
+        "order": 13,
+        "name": "Lebak Bulus",
+        "official_name": "Lebak Bulus Bank Syariah Indonesia",
+        "code": "LBK",
+        "osm": "node/6577753463",
+        "line": "M1 North-South Line"
+      }
+    }
+  ]
+}
